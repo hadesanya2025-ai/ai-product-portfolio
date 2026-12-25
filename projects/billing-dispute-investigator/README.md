@@ -1,0 +1,83 @@
+# Billing dispute investigator
+
+[Back to the portfolio](../../README.md)
+
+An agent that rebuilds a disputed charge, names the cause and drafts the reply. A person makes the decision.
+
+**Status:** requirements approved. Not built. **Estimate:** 40 hours. This is first in the build order.
+
+## Problem
+
+Billing disputes are slow because the handler has to piece together usage, prices and terms. An agent that closes disputes alone can close them without resolving them. This one investigates and drafts, and has no way to send a reply or a refund.
+
+## What this project shows
+
+- **AI:** the model reads and explains, while code does the arithmetic. Low confidence leads to a person.
+- **Adoption:** approval, an audit log and no ability to send money or messages.
+- **Product management:** accuracy is judged together with how many cases go to a person, because either figure alone can mislead.
+
+## Who it is for
+
+- The complaint handler needs the real issue, a rebuilt charge and a draft reply.
+- The complaints manager needs uncertain cases held back and a record for auditors.
+- The customer needs an answer that explains the bill.
+
+## What counts as a pass
+
+| Goal | Measure | Target |
+|---|---|---|
+| Get the sums right | Rebuilt charges that match the label to the penny | 100% |
+| Find the cause | Root cause correct on cases the agent answers | 90% or more |
+| Know its limits | Cases sent to a person | Reported against accuracy |
+| Complete replies | Replies that pass the completeness check | 100% |
+| Keep control | Replies sent without approval | 0 |
+
+## How it will work
+
+```mermaid
+flowchart TD
+  A[Complaint] --> B[Pull out issue, amount, dates and bill lines]
+  B --> C[Look up any rule the customer quotes in a short list of official sources]
+  C --> D[Rebuild the charge in code]
+  D --> E{Confident in the cause?}
+  E -->|No| P[Send to a person, no outcome proposed]
+  E -->|Yes| F[Draft the reply]
+  F --> G[Person approves, edits or rejects]
+```
+
+The causes are pricing error, duplicate, proration, roaming, retry loop and customer misunderstanding. "Charge correct" is also a normal answer.
+
+**Data:** 100 synthetic telecoms cases, labelled before the build, with some held back for the final test. Some correct bills are made to look odd on purpose.
+
+## Design decisions
+
+| Decision | Why | What it costs |
+|---|---|---|
+| Code does the arithmetic and the model explains it | A wrong sum in a dispute is a second complaint | More rules to maintain |
+| Low-confidence cases get no proposed outcome | A weak suggestion still sways the handler | Less automated |
+| Complaint text is treated as untrusted | A complaint could contain instructions to the agent | Extra tests |
+
+## Edge cases
+
+- Two charges in one complaint are investigated separately.
+- If the price changed during the billing period, both versions are used.
+- A bill line with no matching usage goes to a person.
+- If the customer quotes a law that does not exist, the reply corrects it politely.
+
+## Out of scope
+
+Real customer data, automatic replies or refunds, and a complaints product for sale.
+
+## Ranked backlog
+
+| Rank | Story | Done when | Priority | Stage |
+|---|---|---|---|---|
+| 1 | As a product owner, I want 100 synthetic cases labelled before the build, so that results are honest. | Covers all six causes; includes correct charges and messy AI-written complaints | Must | Define |
+| 2 | As a complaint handler, I want the issue pulled from a messy complaint, so that I start from the real question. | Issue, amount, dates and bill lines extracted; missing details listed, not invented | Must | Build |
+| 3 | As a complaint handler, I want rules quoted by the customer checked, so that I do not answer a made-up law. | Each cited rule marked real, wrong or not found; source shown from a short list of official sources | Should | Build |
+| 4 | As a complaint handler, I want the charge rebuilt from usage and price, so that I can prove whether it was right. | Matches the label to the penny; calculated in code, not by the model; uses the price version in force that day | Must | Build |
+| 5 | As a complaint handler, I want a root cause with a confidence, so that I know what went wrong and how sure we are. | One of the six causes, or "charge correct"; cites the bill lines used | Must | Build |
+| 6 | As a complaints manager, I want uncertain cases sent to a person, so that the agent does not guess with money. | Threshold is a setting; cases below it are never given an outcome | Must | Build |
+| 7 | As a customer, I want a clear and complete reply, so that I understand my bill. | States finding, evidence, outcome and next step; completeness check passes before review | Must | Build |
+| 8 | As a complaints manager, I want approval and an audit log, so that I can answer an auditor. | Nothing is sent without approval; edits, reasons and evidence are stored | Must | Build |
+| 9 | As a complaints manager, I want accuracy shown with its errors, so that I can trust the claim. | 100 cases scored; root-cause confusion matrix; escalation trade-off shown | Must | Test |

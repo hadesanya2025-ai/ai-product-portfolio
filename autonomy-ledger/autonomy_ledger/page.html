@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomy Ledger</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f2,#121714);--card:light-dark(#fff,#1b221e);--ink:light-dark(#1b2420,#e9eeea);
+--soft:light-dark(#59655f,#a3b0a8);--line:light-dark(#d9dfda,#344039);--main:light-dark(#17604a,#7fd0b0);--on:light-dark(#fff,#0f1b16);
+--good:var(--main);--warn:light-dark(#8a5300,#eab566);--bad:light-dark(#a4262c,#f29a9c);--wash:light-dark(#e6efe9,#22312a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--card)}
+header strong{font-size:17px}
+nav{display:flex;gap:4px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 16px;min-height:44px}
+button:hover{border-color:var(--main)}
+button:disabled{opacity:.55;cursor:default}
+nav button{border-color:transparent;background:none}
+nav [aria-current=page]{background:var(--wash);font-weight:600}
+.main{background:var(--main);color:var(--on);border-color:var(--main);font-weight:600}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+main{max-width:920px;margin:0 auto;padding:28px 24px 60px}
+h1{font-size:25px;line-height:1.25;margin:0 0 6px}
+h2{font-size:18px;margin:0 0 4px}
+p{margin:0 0 12px}
+.soft{color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin:18px 0}
+dl{margin:0}dt{color:var(--soft);font-size:14px;margin-top:16px}dt:first-child{margin-top:0}dd{margin:2px 0 0;overflow-wrap:anywhere}
+dd ul{margin:0;padding-left:20px}
+.work{font-size:18px;border-left:3px solid var(--main);padding-left:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+label{display:block;margin:14px 0 4px;font-weight:500}
+input,select,textarea{font:inherit;color:inherit;width:100%;padding:10px 12px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);min-height:44px}
+.error{color:var(--bad);font-weight:500;margin:12px 0 0}
+.level{font-weight:600}.sample{color:var(--good)}.all{color:var(--warn)}.stop{color:var(--bad)}.wait{color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:16px 0 0}
+.facts b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.facts span{color:var(--soft);font-size:14px}
+.bar{position:relative;height:30px;margin:18px 0 0;border-bottom:1px solid var(--soft)}
+.bar i{position:absolute;bottom:5px;height:12px;border-radius:6px;background:var(--main);min-width:4px}
+.bar u{position:absolute;top:0;bottom:-6px;border-left:2px dashed var(--warn)}
+.scale{position:relative;height:24px;font-size:13px;color:var(--soft)}
+.scale span{position:absolute;top:4px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{width:42%;font-weight:500;color:var(--soft)}
+.card h2:not(:first-child){margin-top:26px}
+ul.plain{list-style:none;margin:0;padding:0}ul.plain li{padding:12px 0;border-top:1px solid var(--line)}ul.plain li:first-child{border:0}
+a{color:var(--main)}
+@media(max-width:560px){header,main{padding-left:16px;padding-right:16px}.card{padding:16px}.row button{flex:1 1 100%}nav button{padding:9px 10px}}
+@media print{:root{color-scheme:light}header,.noprint{display:none}body{background:#fff;color:#000}.card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header><strong>Autonomy Ledger</strong><nav aria-label="Pages">
+<button data-page="review">Review</button><button data-page="track">Track records</button><button data-page="decisions">Decisions</button></nav></header>
+<main id="main" aria-live="polite"></main>
+<script>
+"use strict";
+const main=document.getElementById("main");
+// Every text goes in as text, never as HTML, because cases come from imported files.
+function el(tag,props,...kids){const n=document.createElement(tag);for(const[k,v]of Object.entries(props||{})){if(k==="class")n.className=v;else if(k.startsWith("on"))n.addEventListener(k.slice(2),v);else if(k==="style")Object.assign(n.style,v);else if(v!==false&&v!=null)n.setAttribute(k,v===true?"":v)}n.append(...kids.flat().filter(k=>k!=null));return n}
+async function api(path,body){let r;try{r=await fetch(path,body&&{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})}catch{throw Error("The tracker isn't running. Start it again, then reload this page.")}const d=await r.json();if(!r.ok)throw Error(d.error||"Something went wrong.");return d}
+const pct=x=>{const v=x*100;return(v<10?+v.toFixed(1):Math.round(v))+"%"};
+const LEVELS={all:"Check everything",sample:"Check a sample",stop:"Stop using the agent for this"};
+let turn=0;
+async function show(hash){const[page,arg]=PAGES[hash.split("-")[0]]?hash.split("-"):["review"],mine=++turn;document.querySelectorAll("nav button").forEach(b=>b.dataset.page===(page==="record"?"decisions":page)?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+ let nodes;try{nodes=await PAGES[page](arg)}catch(e){nodes=[el("p",{class:"error",role:"alert"},e.message)]}
+ if(mine===turn){main.replaceChildren(...nodes);window.scrollTo(0,0)}}
+const PAGES={
+async review(){const[{case:c},s]=await Promise.all([api("/api/next"),api("/api/state")]);
+ if(!c)return[el("h1",{},"Nothing to review"),el("p",{class:"soft"},s.reviewed?"Every waiting case has been checked.":"Import some finished work to begin.")];
+ const error=el("p",{class:"error",role:"alert",hidden:true}),reason=el("textarea",{id:"reason",rows:2});
+ const buttons=[["right","It's right"],["fixed","Needs fixing"],["wrong","It's wrong"]].map(([v,t])=>el("button",{onclick:()=>send(v)},t));
+ async function send(verdict){error.hidden=true;buttons.forEach(b=>b.disabled=true);try{await api("/api/review",{id:c.id,verdict,reason:reason.value});await show("review")}catch(e){error.textContent=e.message;error.hidden=false;buttons.forEach(b=>b.disabled=false);if(verdict!=="right")reason.focus()}}
+ return[el("h1",{},"Is the agent's answer right?"),el("p",{class:"soft"},s.waiting+" waiting. Some cases have a planted mistake, to test how well the checks work. Results are for the team, and your name is not recorded."),
+ el("section",{class:"card"},el("dl",{},el("dt",{},"Kind of work"),el("dd",{},c.kind+", case "+c.id),el("dt",{},"Customer says"),el("dd",{},c.request),el("dt",{},"Account facts"),el("dd",{},el("ul",{},c.facts.map(f=>el("li",{},f)))),el("dt",{},"Rule"),el("dd",{},c.rule),el("dt",{},"Agent's answer"),el("dd",{class:"work"},c.work)),
+ el("label",{for:"reason"},"What needs fixing? (leave empty if it's right)"),reason,error,el("div",{class:"row"},buttons))]},
+async track(){const s=await api("/api/state"),r=s.reviewers;
+ if(!s.tracks.length)return[el("h1",{},"No work yet"),el("p",{class:"soft"},"Import some finished work to begin.")];
+ const team=el("section",{class:"card"},el("h2",{},"Do our checks work?"),el("p",{},r.planted?"Reviewers caught "+r.caught+" of "+r.planted+" planted mistakes.":"No planted mistakes have been reviewed yet."),
+ r.missed.length?el("details",{},el("summary",{},"Planted mistakes that got through ("+r.missed.length+")"),el("ul",{},r.missed.map(m=>el("li",{},m.kind+", case "+m.id+": "+m.mistake)))):null);
+ return[el("h1",{},"How much checking does each kind of work need?"),el("p",{class:"soft"},"The tracker suggests a level. Only a person can change it."),team,...s.tracks.map(t=>card(t,s.policy))]},
+async decisions(){const s=await api("/api/state");
+ return[el("h1",{},"Decisions"),s.decisions.length?el("section",{class:"card"},el("ul",{class:"plain"},s.decisions.map(d=>el("li",{},el("a",{href:"#record-"+d.number},d.kind+": "+d.level_label.toLowerCase()),el("div",{class:"soft"},"By "+d.by+" on "+d.at.slice(0,10)+". Review again on "+d.review_on+"."))))):el("p",{class:"soft"},"No decisions yet. Make one from Track records.")]},
+async record(number){const s=await api("/api/state"),d=s.decisions.find(x=>String(x.number)===number);
+ if(!d)return[el("h1",{},"There is no decision with that number.")];
+ const g=d.evidence,rows=items=>el("table",{},el("tbody",{},items.map(([a,b])=>el("tr",{},el("th",{scope:"row"},a),el("td",{},b)))));
+ return[el("p",{class:"noprint"},el("a",{href:"#decisions"},"All decisions")),el("h1",{},d.kind+": "+d.level_label.toLowerCase()),el("section",{class:"card"},
+ rows([["Before",LEVELS[d.before]],["Now",d.level_label],["Decided by",d.by],["Date",d.at.slice(0,10)],["Review again on",d.review_on]]),
+ el("h2",{},"Why"),el("p",{},d.reason),el("p",{},d.followed?"This follows the tracker's suggestion.":"The tracker suggested \""+g.label.toLowerCase()+"\". "+d.by+" chose differently."),
+ el("h2",{},"Evidence on the day"),rows([["Pieces of work reviewed",String(g.reviews)],["Mistakes found",String(g.mistakes)],["Planted mistakes caught",g.planted?g.caught+" of "+g.planted:"None seen yet"],["Likely mistake rate",pct(g.low)+" to "+pct(g.high)+", allowing for missed mistakes"]]),el("p",{},g.reason),
+ el("h2",{},"Limits"),el("ul",{},el("li",{},"The line for checking a sample is a mistake rate of "+pct(s.policy.line)+"."),el("li",{},"Planted mistakes may be easier to spot than real ones. If so, the true mistake rate is higher than shown."),el("li",{},"The figures describe the work reviewed so far. A new version of the agent needs a fresh record."))),
+ el("button",{class:"noprint",onclick:()=>print()},"Print or save as PDF")]}};
+function card(t,policy){const g=t.suggestion,max=Math.max(.2,Math.min(1,Math.ceil(g.high*10)/10)),at=x=>Math.min(100,x/max*100)+"%";
+ const box=el("section",{class:"card"},el("h2",{},t.kind),el("p",{},"Now: "+t.level_label.toLowerCase()+". Suggested: ",el("span",{class:"level "+g.level},g.label.toLowerCase()),"."),el("p",{class:"soft"},g.reason),
+ el("div",{class:"facts"},el("div",{},el("b",{},String(g.reviews)),el("span",{},"reviewed")),el("div",{},el("b",{},String(g.mistakes)),el("span",{},"mistakes found")),el("div",{},el("b",{},pct(g.low)+" to "+pct(g.high)),el("span",{},"likely mistake rate"))),
+ el("div",{class:"bar",role:"img","aria-label":"Likely mistake rate "+pct(g.low)+" to "+pct(g.high)+". The line for checking a sample is "+pct(policy.line)},el("i",{style:{left:at(g.low),width:"calc("+at(g.high)+" - "+at(g.low)+")"}}),el("u",{style:{left:at(policy.line)}})),
+ el("div",{class:"scale","aria-hidden":"true"},el("span",{style:{left:at(policy.line)}},pct(policy.line)+" line"),el("span",{style:{right:"0"}},pct(max))));
+ const open=el("button",{onclick(){open.hidden=true;box.append(form(t,()=>{open.hidden=false}))}},"Make a decision");box.append(el("div",{class:"row"},open));return box}
+function form(t,close){const id=t.kind.replace(/\W/g,"-"),start=t.suggestion.level==="wait"?"all":t.suggestion.level;
+ const level=el("select",{id:id+"l"},Object.entries(LEVELS).map(([v,x])=>el("option",{value:v,selected:v===start},x))),name=el("input",{id:id+"n",autocomplete:"name"}),reason=el("textarea",{id:id+"r",rows:2}),d=new Date();d.setMonth(d.getMonth()+1);
+ const when=el("input",{id:id+"d",type:"date",value:d.toISOString().slice(0,10)}),error=el("p",{class:"error",role:"alert",hidden:true}),save=el("button",{class:"main",type:"submit"},"Save decision");
+ const f=el("form",{novalidate:true,async onsubmit(e){e.preventDefault();error.hidden=true;save.disabled=true;try{await api("/api/decide",{kind:t.kind,level:level.value,name:name.value,reason:reason.value,review_on:when.value});location.hash="decisions"}catch(x){error.textContent=x.message;error.hidden=false;save.disabled=false}}},
+ el("label",{for:level.id},"Level of checking"),level,el("label",{for:name.id},"Your name"),name,el("label",{for:reason.id},"Why?"),reason,el("label",{for:when.id},"Review again on"),when,error,el("div",{class:"row"},save,el("button",{type:"button",onclick(){f.remove();close()}},"Cancel")));
+ return f}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{if(location.hash==="#"+b.dataset.page)show(b.dataset.page);else location.hash=b.dataset.page}));
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+</body>
+</html>
