@@ -8,7 +8,7 @@ Estimates are planning figures in hours of work. None of these projects has been
 
 | Order | Project | Estimate | Waits for |
 |---|---|---|---|
-| 1 | [Billing dispute investigator](../projects/billing-dispute-investigator/README.md) | 40 h | Nothing |
+| 1 | [Billing dispute investigator](../projects/billing-dispute-investigator/README.md) | 45 h | Nothing |
 | 2 | [AI adoption pilot](../projects/ai-adoption-pilot/README.md) | 30 h | An organisation that agrees to take part |
 | 3 | [Billing disputes in a public benchmark](../projects/benchmark-billing-disputes/README.md) | 5 h, proposal only | Labelled cases from the billing project |
 | 4 | [AI coding tool adoption](../projects/ai-coding-tool-adoption/README.md) | 12 h | Nothing |
@@ -17,4 +17,4 @@ Estimates are planning figures in hours of work. None of these projects has been
 | 7 | [Payment recovery agent](../projects/payment-recovery-agent/README.md) | 40 h | The release gate |
 | 8 | [Board status challenger](../projects/board-status-challenger/README.md) | 35 h | The release gate |
 
-That is 222 hours before contingency. The first three run side by side.
+That is 227 hours before contingency. The first three run side by side.

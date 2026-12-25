@@ -4,11 +4,13 @@
 
 An agent that rebuilds a disputed charge, names the cause and drafts the reply. A person makes the decision.
 
-**Status:** requirements approved. Not built. **Estimate:** 40 hours. This is first in the build order.
+**Status:** requirements approved. Not built. **Estimate:** 45 hours, of which 5 are for the energy set. This is first in the build order.
 
 ## Problem
 
 Billing disputes are slow because the handler has to piece together usage, prices and terms. An agent that closes disputes alone can close them without resolving them. This one investigates and drafts, and has no way to send a reply or a refund.
+
+The problem is not only in telecoms. In July 2026 Ofgem reported that energy suppliers had written off [more than £172 million for almost 1 million customers](https://www.ofgem.gov.uk/research/domestic-billing-performance-assessment) because the bills came too late. A small energy set tests whether the same method works in a second industry.
 
 ## What this project shows
 
@@ -31,6 +33,7 @@ Billing disputes are slow because the handler has to piece together usage, price
 | Know its limits | Cases sent to a person | Reported against accuracy |
 | Complete replies | Replies that pass the completeness check | 100% |
 | Keep control | Replies sent without approval | 0 |
+| Work in a second industry | Energy charges that can still be billed, matched to the penny | 100% of the cases it answers, reported apart from telecoms |
 
 ## How it will work
 
@@ -49,6 +52,8 @@ The causes are pricing error, duplicate, proration, roaming, retry loop and cust
 
 **Data:** 100 synthetic telecoms cases, labelled before the build, with some held back for the final test. Some correct bills are made to look odd on purpose.
 
+**Energy set:** 20 more synthetic cases about late bills. A supplier may not issue a bill for energy used [more than 12 months ago](https://ofgem.gov.uk/press-release/ofgem-bans-suppliers-backbilling-customers-beyond-12-months), with some exceptions. Code applies the limit. The model looks for an exception in the contact notes and must quote it. Unclear cases go to a person.
+
 ## Design decisions
 
 | Decision | Why | What it costs |
@@ -62,22 +67,25 @@ The causes are pricing error, duplicate, proration, roaming, retry loop and cust
 - Two charges in one complaint are investigated separately.
 - If the price changed during the billing period, both versions are used.
 - A bill line with no matching usage goes to a person.
+- If an energy bill covers both sides of the 12-month limit, only the older part is ruled out.
 - If the customer quotes a law that does not exist, the reply corrects it politely.
 
 ## Out of scope
 
-Real customer data, automatic replies or refunds, and a complaints product for sale.
+Other energy disputes such as wrong tariffs, real customer data, automatic replies or refunds, and a complaints product for sale.
 
 ## Ranked backlog
 
 | Rank | Story | Done when | Priority | Stage |
 |---|---|---|---|---|
 | 1 | As a product owner, I want 100 synthetic cases labelled before the build, so that results are honest. | Covers all six causes; includes correct charges and messy AI-written complaints | Must | Define |
-| 2 | As a complaint handler, I want the issue pulled from a messy complaint, so that I start from the real question. | Issue, amount, dates and bill lines extracted; missing details listed, not invented | Must | Build |
-| 3 | As a complaint handler, I want rules quoted by the customer checked, so that I do not answer a made-up law. | Each cited rule marked real, wrong or not found; source shown from a short list of official sources | Should | Build |
-| 4 | As a complaint handler, I want the charge rebuilt from usage and price, so that I can prove whether it was right. | Matches the label to the penny; calculated in code, not by the model; uses the price version in force that day | Must | Build |
-| 5 | As a complaint handler, I want a root cause with a confidence, so that I know what went wrong and how sure we are. | One of the six causes, or "charge correct"; cites the bill lines used | Must | Build |
-| 6 | As a complaints manager, I want uncertain cases sent to a person, so that the agent does not guess with money. | Threshold is a setting; cases below it are never given an outcome | Must | Build |
-| 7 | As a customer, I want a clear and complete reply, so that I understand my bill. | States finding, evidence, outcome and next step; completeness check passes before review | Must | Build |
-| 8 | As a complaints manager, I want approval and an audit log, so that I can answer an auditor. | Nothing is sent without approval; edits, reasons and evidence are stored | Must | Build |
-| 9 | As a complaints manager, I want accuracy shown with its errors, so that I can trust the claim. | 100 cases scored; root-cause confusion matrix; escalation trade-off shown | Must | Test |
+| 2 | As a product owner, I want 20 synthetic energy cases labelled before the build, so that I can test the method in a second industry. | Covers late bills, bills sent on time, true exceptions and unclear ones; current licence wording checked first; 5 cases held back | Should | Define |
+| 3 | As a complaint handler, I want the issue pulled from a messy complaint, so that I start from the real question. | Issue, amount, dates and bill lines extracted; missing details listed, not invented | Must | Build |
+| 4 | As a complaint handler, I want rules quoted by the customer checked, so that I do not answer a made-up law. | Each cited rule marked real, wrong or not found; source shown from a short list of official sources | Should | Build |
+| 5 | As a complaint handler, I want the charge rebuilt from usage and price, so that I can prove whether it was right. | Matches the label to the penny; calculated in code, not by the model; uses the price version in force that day | Must | Build |
+| 6 | As a complaint handler, I want late energy charges checked against the 12-month limit, so that I do not chase money the supplier must write off. | Limit applied in code, to the penny; an exception needs a quoted contact note; unclear exceptions go to a person with no outcome | Should | Build |
+| 7 | As a complaint handler, I want a root cause with a confidence, so that I know what went wrong and how sure we are. | One of the six causes, or "charge correct"; cites the bill lines used | Must | Build |
+| 8 | As a complaints manager, I want uncertain cases sent to a person, so that the agent does not guess with money. | Threshold is a setting; cases below it are never given an outcome | Must | Build |
+| 9 | As a customer, I want a clear and complete reply, so that I understand my bill. | States finding, evidence, outcome and next step; completeness check passes before review | Must | Build |
+| 10 | As a complaints manager, I want approval and an audit log, so that I can answer an auditor. | Nothing is sent without approval; edits, reasons and evidence are stored | Must | Build |
+| 11 | As a complaints manager, I want accuracy shown with its errors, so that I can trust the claim. | 100 cases scored; root-cause confusion matrix; escalation trade-off shown; 20 energy cases reported separately | Must | Test |
