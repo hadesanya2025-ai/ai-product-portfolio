@@ -15,7 +15,7 @@ This portfolio is about three things: how AI systems behave and fail, what it ta
 
 ## Completed evaluation
 
-**[Should a team adopt Session Master Kit?](evaluations/session-master-kit/README.md)** A test of a free tool that coordinates AI coding agents, run 32 times with a decision rule set in advance. The answer for small tasks was no: it doubled the cost per run. The page also explains why four apparent failures may be the test's fault.
+**[Should a team adopt Session Master Kit?](evaluations/session-master-kit/README.md)** A test of a free tool that coordinates AI coding agents, run 32 times with a decision rule set in advance. The answer for small tasks was no: it doubled the cost per run. The page also explains why four apparent failures were probably the test's fault.
 
 ## Planned projects
 
