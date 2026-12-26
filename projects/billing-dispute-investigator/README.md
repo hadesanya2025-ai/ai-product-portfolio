@@ -1,6 +1,6 @@
 # Billing dispute investigator
 
-[Back to the portfolio](../../README.md)
+[Back to the portfolio](../../README.md) | [Weekly progress](progress.md)
 
 An agent that rebuilds a disputed charge, names the cause and drafts the reply. A person makes the decision.
 
