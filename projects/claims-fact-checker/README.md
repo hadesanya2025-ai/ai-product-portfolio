@@ -4,7 +4,7 @@
 
 A checker that opens every paper a health article cites, compares it with the sentence, and stops wrong claims before they are published. A person signs off each article.
 
-**Status:** requirements approved, test set drafted. Not built. **Estimate:** 30 hours.
+**Status:** requirements approved, test set drafted. Not built. **Estimate:** 31 hours.
 
 ## Problem
 
@@ -28,6 +28,7 @@ GoodLife is my food and wellness site. An audit read 50 research links across 18
 | Catch bad claims | Known problems caught | 21 of 21 |
 | Avoid false alarms | Good links wrongly flagged | No more than 2 of 22 |
 | Never invent evidence | Quoted passages found word for word in the source | 100% |
+| Know where it fails | Finding the right paper, scored apart from judging the claim | Both scores reported |
 | Know the cost | Cost per article | Recorded; limit set after the first run |
 
 The test set has 53 cases: 21 to flag, 22 good and 10 unsure. Unsure cases stay out of the score.
@@ -79,4 +80,5 @@ Opinions and cooking tips, automatic publishing, and any "medically reviewed" ba
 | 6 | As a GoodLife editor, I want risky wording flagged, so that marketing pages stay within the rules. | Every word on the risk list and every percentage flagged | Should | Build |
 | 7 | As a GoodLife reader, I want risky claims stopped before publishing, so that I am not misled about my health. | A wrong link, or a risk claim with no source, blocks publishing; medical topics go to a qualified reviewer; output never says "medically reviewed" | Must | Build |
 | 8 | As a GoodLife editor, I want a report that I sign off, so that a person is accountable for each article. | Source text appears before the AI explanation; name and date recorded; nothing is rewritten or published automatically | Must | Build |
-| 9 | As a product owner, I want a full test run with a report, so that the release decision rests on evidence. | 21 of 21 known problems caught; no more than 2 of 22 good links wrongly flagged; failures listed | Must | Test |
+| 9 | As a product owner, I want finding the right paper scored apart from judging the claim, so that a failure points to its cause. | Lookup score and verdict score shown separately; each failure assigned to one step; unsure cases left out of both scores | Should | Test |
+| 10 | As a product owner, I want a full test run with a report, so that the release decision rests on evidence. | 21 of 21 known problems caught; no more than 2 of 22 good links wrongly flagged; failures listed | Must | Test |
