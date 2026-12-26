@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "dropped": [],
+    "generated": "2026-12-26 15:59",
+    "kit_docs": true,
+    "kit_version": "15.3.0",
+    "max_usd": 0.5,
+    "model": "haiku",
+    "python": "3.13.5",
+    "repeats": 1,
+    "spent": 0.0,
+    "stopped": null,
+    "task_ids": [
+      "find-function",
+      "change-tax"
+    ],
+    "tasks": 2,
+    "token_hooks": true
+  },
+  "runs": [
+    {
+      "answer_chars": 33,
+      "api_ms": 0,
+      "arm": "A",
+      "cache_creation": 0,
+      "cache_read": 0,
+      "cost_usd": 0.0,
+      "input": 0,
+      "ok": false,
+      "output": 0,
+      "repeat": 1,
+      "subtype": "success",
+      "success": false,
+      "task": "find-function",
+      "turns": 1,
+      "wall_s": 3.184134006500244
+    },
+    {
+      "answer_chars": 33,
+      "api_ms": 0,
+      "arm": "B",
+      "cache_creation": 0,
+      "cache_read": 0,
+      "cost_usd": 0.0,
+      "input": 0,
+      "ok": false,
+      "output": 0,
+      "repeat": 1,
+      "subtype": "success",
+      "success": false,
+      "task": "find-function",
+      "turns": 1,
+      "wall_s": 3.5869922637939453
+    },
+    {
+      "answer_chars": 33,
+      "api_ms": 0,
+      "arm": "A",
+      "cache_creation": 0,
+      "cache_read": 0,
+      "cost_usd": 0.0,
+      "input": 0,
+      "ok": false,
+      "output": 0,
+      "repeat": 1,
+      "subtype": "success",
+      "success": false,
+      "task": "change-tax",
+      "turns": 1,
+      "wall_s": 1.1502690315246582
+    },
+    {
+      "answer_chars": 33,
+      "api_ms": 0,
+      "arm": "B",
+      "cache_creation": 0,
+      "cache_read": 0,
+      "cost_usd": 0.0,
+      "input": 0,
+      "ok": false,
+      "output": 0,
+      "repeat": 1,
+      "subtype": "success",
+      "success": false,
+      "task": "change-tax",
+      "turns": 1,
+      "wall_s": 3.4233500957489014
+    }
+  ]
+}

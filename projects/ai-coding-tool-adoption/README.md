@@ -6,6 +6,8 @@ A case study on getting AI coding tools approved and then used across engineerin
 
 **Status:** in preparation. **Estimate:** 12 hours. This project is writing only, so there is no software to build.
 
+**Related, and finished:** [an evaluation of Session Master Kit](../../evaluations/session-master-kit/README.md), a tool that coordinates AI coding agents.
+
 ## What this project shows
 
 This is the portfolio's main piece on enterprise AI adoption: approval, guardrails, rollout and measurement in working teams.
