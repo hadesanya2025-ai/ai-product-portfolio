@@ -66,6 +66,8 @@ It met every simulated pass mark set before the build. See [the results](docs/si
 python3 -m unittest discover -s tests
 ```
 
+They also run on every pull request to this repository, on Python 3.10 and 3.13.
+
 ## Credit
 
 The shape of the tool, with one lead, plain files and a local page, was inspired by [session-master-kit](https://github.com/lsliwko/session-master-kit). No code was copied.

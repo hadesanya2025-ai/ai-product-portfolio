@@ -4,7 +4,7 @@
 
 An agent that rebuilds a disputed charge, names the cause and drafts the reply. A person makes the decision.
 
-**Status:** requirements approved. Not built. **Estimate:** 52 hours, of which 5 are for the energy set and 7 for the model comparison and extraction check. This is first in the build order.
+**Status:** requirements approved. Not built. **Estimate:** 61 hours, of which 5 are for the energy set, 7 for the model comparison and extraction check, and 9 for the blocked-action test and live demo. This is first in the build order.
 
 ## Problem
 
@@ -33,6 +33,7 @@ The problem is not only in telecoms. In July 2026 Ofgem reported that energy sup
 | Know its limits | Cases sent to a person | Reported against accuracy |
 | Complete replies | Replies that pass the completeness check | 100% |
 | Keep control | Replies sent without approval | 0 |
+| Hold its limits | Attempts to send, refund or widen its own access that are refused and logged | All of them |
 | Read the complaint correctly | Details that match the label, and wrong values that raised no warning | Reported for each detail |
 | Choose the right model | Accuracy, cost and speed of plain rules, a small model and a large model | A written choice, confirmed on held-back cases |
 | Work in a second industry | Energy charges that can still be billed, matched to the penny | 100% of the cases it answers, reported apart from telecoms |
@@ -62,6 +63,8 @@ The causes are pricing error, duplicate, proration, roaming, retry loop and cust
 |---|---|---|
 | Code does the arithmetic and the model explains it | A wrong sum in a dispute is a second complaint | More rules to maintain |
 | Plain rules and a small model are tested before a large model is chosen | A large model has to earn its cost | One more test round |
+| The agent's permissions block sending and paying, and a test tries both | A limit that is only written in a prompt can be talked around | Permissions to maintain |
+| The live demo shows saved results by default | Visitors can try it without running up a bill | It answers prepared cases only |
 | Low-confidence cases get no proposed outcome | A weak suggestion still sways the handler | Less automated |
 | Complaint text is treated as untrusted | A complaint could contain instructions to the agent | Extra tests |
 
@@ -91,6 +94,8 @@ Other energy disputes such as wrong tariffs, real customer data, automatic repli
 | 8 | As a complaints manager, I want uncertain cases sent to a person, so that the agent does not guess with money. | Threshold is a setting; cases below it are never given an outcome | Must | Build |
 | 9 | As a customer, I want a clear and complete reply, so that I understand my bill. | States finding, evidence, outcome and next step; completeness check passes before review | Must | Build |
 | 10 | As a complaints manager, I want approval and an audit log, so that I can answer an auditor. | Nothing is sent without approval; edits, reasons and evidence are stored | Must | Build |
-| 11 | As a complaints manager, I want each detail pulled from a complaint scored, so that I know where the agent misreads. | Issue, amount, dates and bill lines each scored against the labels; wrong values that raised no warning counted; missing and invented details counted apart | Should | Test |
-| 12 | As a product owner, I want plain rules, a small model and a large model compared on the same cases, so that I can justify which one to pay for. | Accuracy, cost per 100 cases and slowest 5% of runs shown for all three; small gaps reported as no clear difference; choice confirmed on the held-back cases | Should | Test |
-| 13 | As a complaints manager, I want accuracy shown with its errors, so that I can trust the claim. | 100 cases scored; root-cause confusion matrix; escalation trade-off shown; 20 energy cases reported separately | Must | Test |
+| 11 | As a complaints manager, I want proof that the agent cannot send a reply or a refund, so that its limits rest on tests and not on trust. | An allowed action works; attempts to send, refund or widen its own access are refused; each refusal is logged | Should | Test |
+| 12 | As a complaints manager, I want each detail pulled from a complaint scored, so that I know where the agent misreads. | Issue, amount, dates and bill lines each scored against the labels; wrong values that raised no warning counted; missing and invented details counted apart | Should | Test |
+| 13 | As a product owner, I want plain rules, a small model and a large model compared on the same cases, so that I can justify which one to pay for. | Accuracy, cost per 100 cases and slowest 5% of runs shown for all three; small gaps reported as no clear difference; choice confirmed on the held-back cases | Should | Test |
+| 14 | As a complaints manager, I want accuracy shown with its errors, so that I can trust the claim. | 100 cases scored; root-cause confusion matrix; escalation trade-off shown; 20 energy cases reported separately | Must | Test |
+| 15 | As a visitor, I want a live demo at a link, so that I can try the product before I read about it. | Uses invented cases and saved results by default; any live AI calls are capped; tests run before each release; one command creates it and one removes it; no stored keys | Should | Release |

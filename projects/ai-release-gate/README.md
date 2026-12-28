@@ -4,7 +4,7 @@
 
 An automatic check that decides whether a change to an AI feature may ship, and records why. It starts with the [claims fact-checker](../claims-fact-checker/README.md) and is reused by the billing, payment recovery and board status projects.
 
-**Status:** requirements approved. Not built. **Estimate:** 30 hours, after the fact-checker meets its targets.
+**Status:** requirements approved. Not built. **Estimate:** 33 hours, after the fact-checker meets its targets.
 
 ## Problem
 
@@ -40,11 +40,12 @@ flowchart TD
   B --> C[Fixed checks]
   C --> D[AI judge, only where a fixed check cannot decide]
   D --> E{Meets the written policy?}
-  E -->|Yes| F[Ship]
+  E -->|Yes| F[Named person approves the release]
+  F --> S[That version goes live, and the last good one can be restored]
   E -->|No| G[Blocked]
   G --> H[Named person may override with a reason]
-  F --> R[Decision record]
-  H --> R
+  H --> S
+  S --> R[Decision record]
 ```
 
 ## Design decisions
@@ -54,6 +55,7 @@ flowchart TD
 | Measure normal variation before setting limits | A small change on 50 cases may be noise | Three baseline runs |
 | One broken protected case fails the release | A better average should not buy a worse critical case | Some good changes wait |
 | A weak judge becomes advisory | Only fixed checks should block if the judge cannot be trusted | Less automation |
+| Only the version that was tested can go live | A late edit would skip the gate | A new test for every edit |
 | A run that cannot finish counts as a fail | An untested change is an unknown | Reruns |
 
 ## Out of scope
@@ -79,4 +81,5 @@ A user interface, live production monitoring, and a testing product for sale.
 | 6 | As a product owner, I want 100 judge decisions labelled by a person, so that I know how far to trust the judge. | 100 labels recorded before the judge results are seen | Must | Test |
 | 7 | As a product owner, I want judge agreement measured and attacked, so that a weak judge cannot pass bad work. | Cohen's kappa reported, not raw agreement; known-bad answers, including keyword stuffing, all fail | Must | Test |
 | 8 | As a release approver, I want a decision record with a named override, so that every exception has an owner. | Record shows each check, the result and failing examples; an override needs a name and a reason | Should | Build |
-| 9 | As a product owner, I want three seeded regressions and one false alarm, so that I can see the gate working. | Model swap, prompt edit and chunking change all caught; the false alarm and its fix explained | Must | Test |
+| 9 | As a release approver, I want only a passed and approved version to go live, so that users never get an untested change. | A failed or unapproved version cannot be released; the approver's name is recorded; the last good version is restored in a test | Should | Build |
+| 10 | As a product owner, I want three seeded regressions and one false alarm, so that I can see the gate working. | Model swap, prompt edit and chunking change all caught; the false alarm and its fix explained | Must | Test |
