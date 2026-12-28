@@ -73,7 +73,7 @@ The files from the four recorded runs were deleted, so the same cause is likely 
 
 ## Contribution back to the project
 
-The time-out problem and a fix, with a test, were sent to the author as [pull request 1](https://github.com/lsliwko/session-master-kit/pull/1) on 26 December 2026. It is waiting for the author's decision.
+The time-out problem and a fix, with a test, were sent to the author as [pull request 1](https://github.com/lsliwko/session-master-kit/pull/1) on 26 December 2026. The author merged it the same day, and it is listed in the project's [changelog](https://github.com/lsliwko/session-master-kit/blob/main/CHANGELOG.md) under release 15.7.0.
 
 ## Next step
 
