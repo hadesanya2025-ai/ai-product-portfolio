@@ -29,7 +29,7 @@ A new prompt, model or source can break cases that used to work, and an average 
 | Catch real regressions | Seeded regressions blocked | 3 of 3 |
 | Protect critical cases | Protected cases passed | 100% |
 | No safety failures | Guardrail misses | 0 |
-| Trust the AI judge | Agreement with 100 human labels (Cohen's kappa) | 0.7 or more |
+| Trust the AI judge | Agreement with the 50 human labels kept for scoring (Cohen's kappa) | 0.7 or more |
 | Stay practical | Cost per article and slowest 5% of runs | Limits set after the baseline |
 
 ## How it will work
@@ -54,6 +54,7 @@ flowchart TD
 |---|---|---|
 | Measure normal variation before setting limits | A small change on 50 cases may be noise | Three baseline runs |
 | One broken protected case fails the release | A better average should not buy a worse critical case | Some good changes wait |
+| 100 human labels are split, 50 to tune the judge and 50 to score it | A judge scored on its own tuning labels looks better than it is | A wider margin on the score |
 | A weak judge becomes advisory | Only fixed checks should block if the judge cannot be trusted | Less automation |
 | Only the version that was tested can go live | A late edit would skip the gate | A new test for every edit |
 | A run that cannot finish counts as a fail | An untested change is an unknown | Reruns |
@@ -78,8 +79,8 @@ A user interface, live production monitoring, and a testing product for sale.
 | 3 | As a product owner, I want a written gate policy, so that ship or no-ship is not argued case by case. | Sets minimum change, cost and p95 latency limits; protected cases must score 100%; zero guardrail misses | Must | Design |
 | 4 | As an engineer, I want the gate to run on each pull request, so that a bad change cannot slip in. | Runs when prompts, model or sources change; returns pass or fail; blocks merge on fail | Must | Build |
 | 5 | As a product owner, I want every case that changed result listed, so that an average cannot hide a broken group. | Baseline and candidate scored on the same cases; each flip shown with its example | Must | Build |
-| 6 | As a product owner, I want 100 judge decisions labelled by a person, so that I know how far to trust the judge. | 100 labels recorded before the judge results are seen | Must | Test |
-| 7 | As a product owner, I want judge agreement measured and attacked, so that a weak judge cannot pass bad work. | Cohen's kappa reported, not raw agreement; known-bad answers, including keyword stuffing, all fail | Must | Test |
+| 6 | As a product owner, I want 100 judge decisions labelled by a person, so that I know how far to trust the judge. | 100 labels recorded before the judge results are seen; split at random before any tuning, 50 to tune the judge and 50 to score it | Must | Test |
+| 7 | As a product owner, I want judge agreement measured and attacked, so that a weak judge cannot pass bad work. | Cohen's kappa reported on the 50 scoring labels only, with its margin, not raw agreement; bad answers passed and good answers failed both counted; known-bad answers, including keyword stuffing, all fail | Must | Test |
 | 8 | As a release approver, I want a decision record with a named override, so that every exception has an owner. | Record shows each check, the result and failing examples; an override needs a name and a reason | Should | Build |
 | 9 | As a release approver, I want only a passed and approved version to go live, so that users never get an untested change. | A failed or unapproved version cannot be released; the approver's name is recorded; the last good version is restored in a test | Should | Build |
 | 10 | As a product owner, I want three seeded regressions and one false alarm, so that I can see the gate working. | Model swap, prompt edit and chunking change all caught; the false alarm and its fix explained | Must | Test |
