@@ -21,7 +21,7 @@ Work is planned in two-week sprints. Each one starts with the top stories and en
 
 **Done.** The criteria are met, the result is recorded, and any limit is written down.
 
-**Project done.** The pass mark is met, a person approves every consequential action, the governance note is attached, and the case study is live.
+**Project done.** The pass mark is met, a person approves every consequential action, the governance note is attached, a failure list and a decision log are published, and the case study is live.
 
 ## How the backlog is ranked
 

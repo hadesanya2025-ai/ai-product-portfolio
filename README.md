@@ -24,8 +24,8 @@ None of these has been built, so there are no results to report. The pages show 
 | Order | Project | Problem it takes on | Main measure | Status |
 |---|---|---|---|---|
 | 1 | [Billing dispute investigator](projects/billing-dispute-investigator/README.md) | Disputed charges that are slow to explain | Charge rebuilt to the penny, root cause correct | Requirements approved |
-| 2 | [AI adoption pilot](projects/ai-adoption-pilot/README.md) | Knowing if a tool is worth keeping in one real team | Time, quality and use, before and after | Requirements drafted; no organisation yet |
-| 3 | [Billing disputes in a public benchmark](projects/benchmark-billing-disputes/README.md) | Telecoms agents scored without a wrong-bill test | A clear answer from the maintainers | Requirements drafted; not proposed yet |
+| 2 | [AI adoption pilot](projects/ai-adoption-pilot/README.md) | Knowing if a tool is worth keeping in one real team | Time, cost, quality and use, before and after | Requirements approved; no organisation yet |
+| 3 | [Billing disputes in a public benchmark](projects/benchmark-billing-disputes/README.md) | Telecoms agents scored without a wrong-bill test | A clear answer from the maintainers | Requirements approved; not proposed yet |
 | 4 | [AI coding tool adoption](projects/ai-coding-tool-adoption/README.md) | Getting AI tools approved and used in engineering squads | Every figure has a named source | Case study in preparation |
 | 5 | [Claims fact-checker](projects/claims-fact-checker/README.md) | Health articles that cite the wrong paper | Known problems caught, good links wrongly flagged | Requirements approved; 53 test cases drafted |
 | 6 | [AI release gate](projects/ai-release-gate/README.md) | A prompt or model change that quietly breaks something | Seeded regressions blocked | Requirements approved |
@@ -37,7 +37,7 @@ None of these has been built, so there are no results to report. The pages show 
 | Area | Question it answers | Best places to look |
 |---|---|---|
 | Understanding of AI | Where should a model be used, and how do you know it is right? | [Autonomy Ledger's rule and stress tests](autonomy-ledger/docs/simulation.md). [Billing](projects/billing-dispute-investigator/README.md): code does the sums, the model explains. [Release gate](projects/ai-release-gate/README.md): checking an AI judge against human labels |
-| Enterprise AI adoption | What lets an organisation approve AI, use it and stay accountable? | [Autonomy Ledger](autonomy-ledger/README.md): when a person can check less. [Adoption pilot](projects/ai-adoption-pilot/README.md): policy, training and a signed decision. [Tool adoption](projects/ai-coding-tool-adoption/README.md): approval and rollout |
+| Enterprise AI adoption | What lets an organisation approve AI, use it and stay accountable? | [Autonomy Ledger](autonomy-ledger/README.md): when a person can check less. [Adoption pilot](projects/ai-adoption-pilot/README.md): teams affected, guardrails, training and a signed decision. [Tool adoption](projects/ai-coding-tool-adoption/README.md): approval and rollout |
 | AI product management | What is worth building, what counts as good enough, and when do you stop? | [Billing](projects/billing-dispute-investigator/README.md): targets set before the build. [Payment recovery](projects/payment-recovery-agent/README.md): value measured against a holdout. [Roadmap](docs/roadmap.md): order and dependencies |
 
 ## How the planned projects fit together
