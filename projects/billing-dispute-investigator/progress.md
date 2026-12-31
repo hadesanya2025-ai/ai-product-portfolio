@@ -2,7 +2,7 @@
 
 [Back to the project](README.md)
 
-The work moves forward once a week. Each entry says what was done, what effect it had, and what comes next. Newest first.
+The work moves forward every weekday, by one day's worth of story points. Each entry says what was done, what effect it had, and what comes next. Newest first.
 
 ## Where it stands
 
@@ -14,6 +14,12 @@ The work moves forward once a week. Each entry says what was done, what effect i
 | Rebuilt charges that match to the penny | Not measured yet | 100% |
 
 ## Log
+
+### 31 December 2026: weekly runs become daily
+
+- **Done:** the schedule changed from one story a week to one day of work every weekday, starting 4 January 2027. Story points set the size of a day.
+- **Effect:** the 19 stories come to about three weeks of runs, if decisions and reviews keep pace. No product result has changed.
+- **Next:** the 100 labelled test cases, before any agent code.
 
 ### 26 December 2026: weekly rhythm set up
 
