@@ -88,10 +88,14 @@ async record(number){const s=await api("/api/state"),d=s.decisions.find(x=>Strin
  const g=d.evidence,rows=items=>el("table",{},el("tbody",{},items.map(([a,b])=>el("tr",{},el("th",{scope:"row"},a),el("td",{},b)))));
  return[el("p",{class:"noprint"},el("a",{href:"#decisions"},"All decisions")),el("h1",{},d.kind+": "+d.level_label.toLowerCase()),el("section",{class:"card"},
  rows([["Before",LEVELS[d.before]],["Now",d.level_label],["Decided by",d.by],["Date",d.at.slice(0,10)],["Review again on",d.review_on]]),
- el("h2",{},"Why"),el("p",{},d.reason),el("p",{},d.followed?"This follows the tracker's suggestion.":"The tracker suggested \""+g.label.toLowerCase()+"\". "+d.by+" chose differently."),
+ el("h2",{},"Why"),el("p",{},d.reason),el("p",{},comparison(d)),
  el("h2",{},"Evidence on the day"),rows([["Pieces of work reviewed",String(g.reviews)],["Mistakes found",String(g.mistakes)],["Planted mistakes caught",g.planted?g.caught+" of "+g.planted:"None seen yet"],["Likely mistake rate",pct(g.low)+" to "+pct(g.high)+", allowing for missed mistakes"]]),el("p",{},g.reason),
  el("h2",{},"Limits"),el("ul",{},el("li",{},"The line for checking a sample is a mistake rate of "+pct(s.policy.line)+"."),el("li",{},"Planted mistakes may be easier to spot than real ones. If so, the true mistake rate is higher than shown."),el("li",{},"The figures describe the work reviewed so far. A new version of the agent needs a fresh record."))),
  el("button",{class:"noprint",onclick:()=>print()},"Print or save as PDF")]}};
+// How the decision compares with the suggestion. Waiting for evidence while checking everything is not a disagreement.
+function comparison(d){const g=d.evidence;if(d.followed)return"This follows the tracker's suggestion.";
+ if(g.level==="wait"&&d.before==="all"&&d.level==="all")return"The tracker did not have enough evidence to suggest a change, so everything is still checked.";
+ return"The tracker suggested \""+g.label.toLowerCase()+"\". "+d.by+" chose differently."}
 function card(t,policy){const g=t.suggestion,max=Math.max(.2,Math.min(1,Math.ceil(g.high*10)/10)),at=x=>Math.min(100,x/max*100)+"%";
  const box=el("section",{class:"card"},el("h2",{},t.kind),el("p",{},"Now: "+t.level_label.toLowerCase()+". Suggested: ",el("span",{class:"level "+g.level},g.label.toLowerCase()),"."),el("p",{class:"soft"},g.reason),
  el("div",{class:"facts"},el("div",{},el("b",{},String(g.reviews)),el("span",{},"reviewed")),el("div",{},el("b",{},String(g.mistakes)),el("span",{},"mistakes found")),el("div",{},el("b",{},pct(g.low)+" to "+pct(g.high)),el("span",{},"likely mistake rate"))),
